@@ -75,7 +75,7 @@ def best_scale_int(scales, target, max_depth=6):
 
         for s in scales:
             new_val = val * s
-            if new_val not in visited and new_val <= target * 2:  # ограничим диапазон
+            if new_val not in visited:  # поиск конечен: значения от target и выше не раскрываются
                 visited.add(new_val)
                 queue.append((new_val, path + [s]))
     best_path.sort(reverse=True)
@@ -151,7 +151,7 @@ def process_tiles(
                 torch.cuda.empty_cache()
             if target_scale != new_scale:
                 h,w = img.shape[:2]
-                down = new_scale/target_scale
+                down = target_scale/new_scale
                 h,w = int(h*down),int(w*down)
                 img = resize(img,h,w,ResizesAlg.Conv(ResizesFilter.CatmullRom))
             return img
