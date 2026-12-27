@@ -44,16 +44,17 @@ def main(
 
             for img_path in image_paths:
                 pbar.set_description(f"Model: {model_name_str} | Image: {img_path.name}")
-                img = read(img_path, format=ImgFormat.F32)
+                img = read(str(img_path), img_format=ImgFormat.F32)
                 img = process_tiles(
                     img,
                     tiler=tiler,
                     model=model,
-                    scale=model.parameters_info.upscale,
+                    model_scale=model.parameters_info.upscale,
+                    target_scale=None,
                 )
                 basename = img_path.stem
                 output_path = output_folder / f"{basename}_{base_model_name}.png"
-                save(img, output_path)
+                save(img, str(output_path))
                 pbar.update(1)
 
 
